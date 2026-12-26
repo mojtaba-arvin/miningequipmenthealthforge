@@ -1,18 +1,43 @@
-# GitHub Repository Bootstrap
+# MiningEquipmentHealthForge
+
+Mining-equipment health intelligence that uses telemetry and maintenance history to identify degradation and failure-risk signals and support maintenance planning.
+
+MiningEquipmentHealthForge is an exploratory product concept for high-value mining assets such as haul trucks, shovels, loaders, drills, and excavators. It aims to connect equipment condition data, operating context, oil analysis, inspections, maintenance history, and confirmed repair outcomes so maintenance teams can review evidence and prioritize inspections before a functional failure.
+
+**Status: DEFER.** This documentation records the product concept and research. It does not authorize implementation, live mine telemetry processing, model training on real mine data, or deployment. No mine operator, buyer, asset owner, customer dataset, provider agreement, confirmed pilot, legal approval, or production acceptance threshold is established.
+
+The initial discovery hypothesis is a read-only, human-reviewed workflow for one mine and one asset class, joining authorized oil-analysis and/or condition telemetry to expert-confirmed maintenance and repair outcomes. The strongest published local evidence concerns oil-condition triage; it does not establish a continuous sensor-based failure-prediction product or generalized remaining-useful-life accuracy.
+
+## Product documentation
+
+- [Product overview](docs/product/overview.md)
+- [Product scope and boundaries](docs/product/scope.md)
+- [Condition-monitoring and evidence requirements](docs/product/condition-monitoring-and-evidence.md)
+- [Data readiness and access requirements](docs/product/data-readiness.md)
+- [Research and reusable references](docs/product/research-landscape.md)
+- [Competitive landscape](docs/product/competitive-landscape.md)
+- [Naming status](docs/product/naming.md)
+- [Discovery questions](docs/product/discovery-questions.md)
+- [Product documentation index](docs/product/README.md)
+- [Project positioning and GitHub metadata](docs/project-positioning.md)
+
+## Repository guidance
+
+This repository retains local engineering, security, and agent-recovery guidance. See [AGENTS.md](AGENTS.md), [repository governance](docs/repository-governance.md), [branch naming policy](docs/branch-naming-policy.md), and [commit message policy](docs/commit-message-policy.md) before making changes.
+
+The inherited repository-template and agent-recovery documents describe repository maintenance workflows only. They are not MiningEquipmentHealthForge product architecture, and they do not authorize a product implementation.
+
+## Inherited repository template and maintenance baseline
+
+The following sections preserve the repository's inherited engineering, adoption, and governance guidance. They describe repository maintenance conventions, not MiningEquipmentHealthForge product functionality.
+
+### Repository template reference
 
 [GitHub Repository Bootstrap — repository template for AI agent pending-work recovery](https://mojtaba-arvin.github.io/github-repository-bootstrap/)
 
 **A GitHub-native foundation for repository standards and agent work recovery—without surrendering repository ownership to an external control plane.**
 
-A conventional repository template solves the first day of a project. Bootstrap addresses two harder lifecycle problems: safely evolving shared engineering standards, and giving AI agents durable, recoverable work state without introducing an external state service or transferring repository ownership.
-
-This repository is both the maintained implementation and the canonical GitHub template source. It supports three deliberate workflows:
-
-- **Initialize** new repositories from a reusable engineering baseline.
-- **Adopt** existing repositories through read-only assessment and a reviewable pull request, without recreating the project.
-- **Update** shared, explicitly managed files from an immutable Bootstrap revision through a deterministic plan and destination pull request.
-
-The design is ownership-aware: shared files can evolve, while project-owned files, owner-managed settings, and independently managed components remain outside the updater's write authority.
+The inherited baseline describes three repository-maintenance workflows: initialize new repositories, adopt existing repositories through a reviewable assessment, and update explicitly managed shared files from an immutable revision. Those workflows are not MiningEquipmentHealthForge product capabilities.
 
 ## Why this exists
 
@@ -47,18 +72,17 @@ This makes recovery independent of an individual agent's memory. A replacement a
 
 ## Product scope
 
-See [project positioning and repository metadata](docs/project-positioning.md) for the product problem, intended audience, evidence-based category positioning, and recommended GitHub About metadata.
+The documented concept is mining-equipment condition intelligence and maintenance decision support. It is not a generic IoT telemetry platform, fleet-dispatch system, OEM service replacement, safety system, or autonomous machine-control product.
 
-The product is a **repository template with safe maintenance and repository-native agent recovery**, not a repository fleet manager or autonomous agent runtime.
+- Organize mine-authorized asset/component identity, telemetry, operating context, inspections, oil analysis, maintenance work orders, repair outcomes, and downtime evidence.
+- Distinguish sensor faults, process anomalies, degradation signals, oil-condition warnings, maintenance actions, and confirmed component failures.
+- Support asset- and component-specific anomaly/failure-risk analysis only where the data, labels, and operating context are representative.
+- Present maintenance-prioritization evidence, warning horizon, uncertainty, data freshness, and the reason a signal is raised.
+- Support maintenance planning with qualified reliability and maintenance personnel in control.
+- Preserve sensor calibration, units, sample rate, asset identity, operating regime, event timing, and source provenance.
 
-- Each destination repository remains independent and does not need this repository or the Gateway at runtime.
-- Shared updates are limited to explicitly `bootstrap-managed` paths.
-- Project-owned and owner-managed files/settings are preserved.
-- Shared changes are pinned, reviewed in a destination pull request, and validated by that destination's own CI.
-- Agent recovery requires no external database, hosted state server, fleet dashboard, or external queue. GitHub Issues and Actions provide the repository-local state and serialized writer path.
-- A configured Gateway may optionally handle privileged cross-repository operations; it is not the writer or storage layer for the Pending Work snapshot.
+No autonomous stop/start/derate/dispatch, PLC or machine control, safety action, maintenance execution, or bypass of OEM protections is included. Missing or stale telemetry must never be interpreted as healthy operation. No RUL, calibrated failure probability, accuracy, downtime reduction, or maintenance-cost saving is claimed without prospective mine-level evidence.
 
-See [the accepted template maintenance architecture](docs/architecture/template-maintenance.md), [existing-repository adoption architecture](docs/architecture/bootstrap-adoption-architecture.md), [adoption program #149](https://github.com/mojtaba-arvin/github-repository-bootstrap/issues/149), and [template maintenance issue #19](https://github.com/mojtaba-arvin/github-repository-bootstrap/issues/19).
 
 ## Create a new repository
 
